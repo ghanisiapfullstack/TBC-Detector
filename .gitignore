@@ -1,0 +1,56 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Node / React ----
+node_modules/
+build/
+coverage/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# ---- Env / secrets ----
+.env
+.env.local
+.env.*.local
+*.secret
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Project-specific ----
+Backend/uploads/
+Backend/.venv/
+Frontend/node_modules/
+Frontend/build/
+
+# Dataset training terlalu besar untuk Git (663 MB).
+# Letakkan di Training/dataset/{normal,tuberculosis}/ saat akan train.
+Training/dataset/
+Training/.venv/
+Training/model/
+
+# Hasil training disimpan via Git LFS atau Release; jangan commit langsung.
+# Kecualikan checkpoint sementara, tapi pertahankan model produksi.
+*.tmp
+*.bak
+
+# Logs
+*.log
+logs/

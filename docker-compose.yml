@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    image: tb-detector-backend:latest
+    container_name: tb-detector-backend
+    restart: unless-stopped
+    environment:
+      MODEL_PATH: /app/model/efficientnet_tb.h5
+      UPLOAD_DIR: /app/uploads
+      ALLOWED_ORIGINS: "http://localhost:3000,http://localhost"
+      CONF_THRESHOLD: "0.3"
+    volumes:
+      - backend-uploads:/app/uploads
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: http://localhost:8000
+    image: tb-detector-frontend:latest
+    container_name: tb-detector-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  backend-uploads:
